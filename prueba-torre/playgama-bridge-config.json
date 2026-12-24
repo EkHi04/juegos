@@ -1,0 +1,21 @@
+{
+  "saas": {
+    "publicToken": "cmxz940fm1odnml0hik79t9y0"
+  },
+  "advertisement": {
+    "interstitial": {
+      "placements": [
+        {
+          "id": "game_over"
+        }
+      ]
+    },
+    "rewarded": {
+      "placements": [
+        {
+          "id": "keep_building"
+        }
+      ]
+    }
+  }
+}
