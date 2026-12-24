@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<script src="https://bridge.playgama.com/v2/stable/playgama-bridge.js"></script>
+<title>Scaredy Bomb</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:'Lilita One';font-weight:400;font-display:swap;src:url(letras/lilita.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(letras/nunito.woff2) format('woff2')}
+:root{color-scheme:light;--ink:#1e2a3c;--red:#e5383b;--sun:#ffc83d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#7fd3ea;color:var(--ink);font:700 16px/1.35 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:400 19px/1 "Lilita One",Nunito,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;min-height:46px;min-width:46px;padding:0 14px;cursor:pointer;box-shadow:0 4px 0 var(--ink);touch-action:manipulation}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+button:disabled{cursor:default}
+#top{position:fixed;inset:10px 10px auto;display:flex;gap:8px;align-items:center;pointer-events:none}
+#top>*{pointer-events:auto}
+[hidden]{display:none!important}
+.big{font:400 25px/1 "Lilita One",Nunito,sans-serif;background:var(--ink);color:#fff;border-radius:14px;padding:9px 12px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.big svg{width:24px;height:24px}
+#info{flex:1;text-align:center;font:400 19px/1.1 "Lilita One",Nunito,sans-serif;color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;white-space:nowrap;overflow:hidden}
+.ico{padding:0;flex:none}.ico svg{width:23px;height:23px;display:block;margin:auto}
+#code{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);min-height:40px;font-size:18px;white-space:nowrap}
+#home{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;background:#1e2a3c66}
+#home h1{margin:0 0 6px;font:400 clamp(44px,14vw,78px)/.95 "Lilita One",Nunito,sans-serif;color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;text-align:center}
+#home button{width:min(300px,100%)}#home .go{min-height:64px;font-size:30px}.go{background:var(--sun)}.on{background:#8fe07c}
+dialog{border:4px solid var(--ink);border-radius:24px;background:#fff6e3;color:var(--ink);width:min(430px,calc(100% - 24px));max-height:calc(100% - 24px);padding:16px;text-align:center;overflow-y:auto}dialog::backdrop{background:#1e2a3c99}
+dialog h2{margin:0 0 6px;font:400 32px/1.05 "Lilita One",Nunito,sans-serif;text-wrap:balance}dialog p{margin:0 0 12px}dialog p:empty{display:none}
+.col{display:flex;flex-direction:column;gap:11px}.row{display:flex;gap:9px;justify-content:center;align-items:center}
+dialog input{font:800 18px/1 Nunito,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;min-height:46px;width:100%;padding:0 12px;text-align:center;-webkit-user-select:text;user-select:text}dialog input:focus-visible{outline:4px solid var(--sun);outline-offset:1px}
+.up{text-transform:uppercase}.up::placeholder{text-transform:none}.bigcode{font:400 40px/1 "Lilita One",Nunito,sans-serif;letter-spacing:3px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 4px;-webkit-user-select:text;user-select:text}
+#hats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}#hats button{padding:4px 2px 7px;height:104px;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}#hats button.mine{background:var(--sun)}#hats button:disabled{background:#d5dde6;color:#5b6a80}#hats canvas{position:static;width:62px;height:66px}#hats span{display:flex;align-items:center;gap:3px}#hats svg{width:16px;height:16px}
+#won{font-size:28px;display:inline-flex}
+.two{display:contents}
+@media (max-height:480px){#top{inset:6px 8px auto}#home{gap:7px}#home h1{font-size:44px}#home .two{display:flex;gap:9px;width:min(460px,100%)}#home .go{min-height:52px}dialog{padding:10px 14px}dialog h2{font-size:25px}.col{gap:8px}#hats{grid-template-columns:repeat(8,1fr);gap:5px}#hats button{height:86px;font-size:13px}#hats canvas{width:46px;height:50px}}
+</style></head><body>
+<canvas id="c" role="img"></canvas>
+<div id="top"><button id="exit" class="ico"></button><span id="coins" class="big"></span><div id="info" role="status"></div><button id="mute" class="ico"></button></div>
+<button id="code" hidden></button>
+<div id="home"><h1 id="name"></h1><button id="play" class="go"></button><button id="online" class="on" hidden></button><div class="two"><button id="friends" class="on"></button><button id="shop"></button></div></div>
+<dialog id="box"></dialog>
+<script src="portal.js"></script>
+<script src="bomba.js"></script>
+<script src="juego.js"></script>
+</body></html>
